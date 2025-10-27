@@ -1,0 +1,232 @@
+/* ====== Colors & Base ====== */
+:root {
+  --bg: black;
+  --light-text: #738297;
+  --dark-text: #96c529;
+  --light-bg: #313d4e;
+}
+
+body {
+  background-color: var(--bg);
+  color: #382222;
+  font-family: "Montserrat", "Helvetica", "Open Sans", "Arial", sans-serif;
+  font-size: 13px;
+}
+
+/* ====== Navbar ====== */
+.navbar {
+  background-color: var(--bg);
+}
+
+/* ====== Sidebar ====== */
+.sidebar {
+  background-color:  #382222;
+  box-shadow: none;
+  min-height: 100vh;
+  padding-top: 1rem;
+}
+
+.sidebar .nav-link {
+  border-left: 5px solid transparent;
+  color: var(--light-text);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.sidebar .nav-link:hover {
+  color: #1c93ed;
+}
+.sidebar .nav-link:after {
+  color:red;
+}
+.sidebar .nav-link.active {
+  border-left: 5px solid var(--light-text);
+  color: #96c529;
+}
+
+/* ====== Cards ====== */
+.card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.card {
+  border-radius: 8px;
+  color: #fff;
+  padding: 15px;
+  flex: 1;
+  position: relative;
+  min-width: 200px;
+}
+
+.card .zmdi {
+  font-size: 28px;
+  opacity: 0.3;
+  position: absolute;
+  right: 13px;
+  top: 13px;
+}
+
+.card .title {
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.card .value {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.card .stat {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 10px;
+  margin-top: 15px;
+  padding-top: 8px;
+  text-transform: uppercase;
+}
+
+/* Card Colors */
+.card.blue {
+  background-color: #2298f1;
+}
+.card.green {
+  background-color: #66b92e;
+}
+.card.orange {
+  background-color: #da932c;
+}
+.card.red {
+  background-color: #d65b4a;
+}
+
+/* ====== Projects Table ====== */
+.projects {
+  background-color: var(--dark-text);
+  border: 1px solid var(--light-bg);
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.projects-header {
+  color: #fff;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--light-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.projects-header .title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.projects-header .count {
+  color: var(--light-text);
+  font-size: 13px;
+}
+
+.projects-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.projects-table th,
+.projects-table td {
+  color: #fff;
+  padding: 12px 20px;
+  font-size: 13px;
+}
+
+.projects-table th {
+  background-color: var(--light-bg);
+  text-align: left;
+}
+
+.projects-table tr {
+  border-bottom: 1px solid var(--light-bg);
+  transition: background 0.2s ease-in-out;
+}
+
+.projects-table tr:hover {
+  background-color: #323d50;
+}
+
+/* Member info */
+.projects-table .member {
+  display: flex;
+  align-items: center;
+}
+
+.projects-table .member img {
+  border-radius: 50%;
+  height: 32px;
+  width: 32px;
+  margin-right: 8px;
+}
+
+.projects-table .status-text {
+  font-size: 12px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.projects-table .status-text::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid;
+  border-radius: 50%;
+}
+
+.status-blue::before {
+  border-color: #1c93ed;
+}
+.status-green::before {
+  border-color: #66b92e;
+}
+.status-orange::before {
+  border-color: #da932c;
+}
+.status-red::before {
+  border-color: #d65b4a;
+}
+
+/* ====== Charts ====== */
+.chart {
+  background: var(--dark-text);
+  border: 1px solid var(--light-bg);
+  border-radius: 6px;
+  padding: 5px;
+  margin: 5px 0;
+  text-align: center;
+}
+
+.chart .title {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.chart .tagline {
+  font-size: 12px;
+  color: var(--light-text);
+}
+
+.chart canvas {
+  margin-top: 20px;
+  max-height: 450px;
+}
+.row{
+   
+    background-color: #313d4e;
+}
+
+

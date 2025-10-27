@@ -1,0 +1,81 @@
+.auth-bg {
+  background-image: url("https://picsum.photos/1600/900");
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-glass {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  width: 350px;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.auth-glass h1 {
+  color: #fff;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.auth-input.error {
+  border-color: red;
+}
+
+.auth-input.success {
+  border-color: limegreen;
+}
+
+.auth-btn {
+  background-color: #6c63ff;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  width: 100%;
+  margin-top: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-btn:hover {
+  opacity: 0.9;
+}
+
+.google-btn {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-link {
+  color: #eee;
+  margin-top: 15px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.user-info img {
+  width: 80px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}

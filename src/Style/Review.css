@@ -1,0 +1,53 @@
+.profile-img{
+    border: 2px solid rgb(255, 110, 110);
+    border-radius: 60%;
+    box-shadow: 2px 10px 2px gray;
+     margin-left: 500px;
+
+     height: 100px;
+     width: 100px;
+     margin-top:-30px;
+}
+nav{
+    height: 100px;
+    display: flex;
+     width: 100%;
+}
+li{
+  display: inline-block;
+
+}
+h4{
+     margin-left: 500px;
+     font-weight: bolder;
+     color: gray;
+     margin-top: -14px;
+     
+}
+
+.display-line{
+    display: inline-block;
+}
+span{
+    display: flex;
+}
+.status{
+    border: 3px solid black;
+}
+.sidebar{
+    margin-right: 200px;
+    border: 2px solid;
+    height: 800px;
+    width: 20%;
+    margin-top: -805px;
+    position: absolute;
+    background-color: blueviolet;
+    border-radius: 70px;
+}
+.Full-body{
+ height: 800px;
+ width: 90%;
+ border: 2px solid;
+ margin-left: 270px;
+  border-radius: 70px;
+}
