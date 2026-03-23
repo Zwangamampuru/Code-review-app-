@@ -1,0 +1,56 @@
+/* Glass Effect Base Styles */
+.glass-effect {
+    background: rgba(255, 248, 240, 0.15);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 248, 240, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.glass-effect-dark {
+    background: rgba(30, 23, 16, 0.25);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(139, 128, 115, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* Brownish Color Scheme */
+.brown-text {
+    color: #8B7355 !important;
+}
+
+.brown-light {
+    color: #C4B5A0 !important;
+}
+
+.brown-dark {
+    color: #5D4037 !important;
+}
+
+.brown-bg {
+    background-color: #8B7355 !important;
+}
+
+.brown-border {
+    border-color: #8B7355 !important;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(139, 115, 85, 0.1);
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(139, 115, 85, 0.3);
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 115, 85, 0.5);
+}

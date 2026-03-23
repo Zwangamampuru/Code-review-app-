@@ -1,0 +1,37 @@
+.connection-status {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background: rgba(30, 23, 16, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(139, 115, 85, 0.3);
+    z-index: 9999;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.status-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 14px;
+}
+
+.offline-icon {
+    color: #ff4444;
+}
+
+.warning-icon {
+    color: #ff9800;
+}
+
+.online-icon {
+    color: #4CAF50;
+}

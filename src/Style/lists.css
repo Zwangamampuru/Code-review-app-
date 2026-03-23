@@ -1,0 +1,31 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+    background: rgba(30, 23, 16, 0.25);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(139, 128, 115, 0.2);
+}
+
+.list-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(139, 115, 85, 0.2);
+    background: rgba(30, 23, 16, 0.3);
+}
+
+.list-header h2 {
+    margin: 0;
+    color: #8B7355;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.list-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+}

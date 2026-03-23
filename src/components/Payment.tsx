@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import "../Style/payment.css";
+const GOOGLE_MAPS_API_KEY = "AIzaSyC4dabJ26Jdk90VR2vOgkRZrjYFZeMb-44"; // Replace with your key
 
-const CreditCardCheckout: React.FC = () => {
+const CreditCardWithMap: React.FC = () => {
   const [cardNumber, setCardNumber] = useState<string>("");
   const [cardHolder, setCardHolder] = useState<string>("");
   const [expiry, setExpiry] = useState<string>("");
@@ -11,12 +13,17 @@ const CreditCardCheckout: React.FC = () => {
   const [cardColor, setCardColor] = useState<string>("#A99156");
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
 
-  const [errors, setErrors] = useState<{
-    cardNumber?: boolean;
-    cardHolder?: boolean;
-    expiry?: boolean;
-    cvv?: boolean;
-  }>({});
+  const [lat, setLat] = useState<number>(-26.2041);
+  const [lng, setLng] = useState<number>(28.0473);
+
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition((pos) => {
+        setLat(pos.coords.latitude);
+        setLng(pos.coords.longitude);
+      });
+    }
+  }, []);
 
   const validateInputs = () => {
     const cardNumValid = /^4[0-9]{15}$/.test(cardNumber.replace(/\s/g, ""));
@@ -31,26 +38,14 @@ const CreditCardCheckout: React.FC = () => {
     const cvvValid = /^\d{3}$/.test(cvv);
     const nameValid = cardHolder.trim().length > 0;
 
-    const newErrors = {
-      cardNumber: !cardNumValid,
-      cardHolder: !nameValid,
-      expiry: !expiryValid,
-      cvv: !cvvValid,
-    };
-
-    setErrors(newErrors);
-
-    const hasErrors = Object.values(newErrors).some(Boolean);
+    const hasErrors = !cardNumValid || !expiryValid || !cvvValid || !nameValid;
     if (hasErrors) {
       setCardColor("red");
-      alert("⚠️ Invalid details — please correct the fields in red.");
+      alert("⚠️ Invalid card details!");
     } else {
-      setCardColor("green");
+      setCardColor("#A99156"); // keep gold-brown even after success
       setShowSuccess(true);
-      setTimeout(() => {
-        setShowSuccess(false);
-        window.location.href = "/BookingConfirmPage"; // redirect
-      }, 2000);
+      setTimeout(() => setShowSuccess(false), 2000);
     }
   };
 
@@ -59,6 +54,15 @@ const CreditCardCheckout: React.FC = () => {
 
   return (
     <div className="checkout-container">
+      {/* Google Map Background */}
+      <iframe
+        title="map-background"
+        src={`https://www.google.com/maps?q=${lat},${lng}&hl=es;z=14&output=embed`}
+        className="map-background"
+        frameBorder="0"
+      ></iframe>
+
+      {/* Credit Card */}
       <div className="card-wrapper">
         <motion.div
           className="credit-card"
@@ -67,22 +71,23 @@ const CreditCardCheckout: React.FC = () => {
           transition={{ duration: 0.8 }}
         >
           <div className="card-front">
+            <div className="card-logo">VISA</div>
             <h2>{cardNumber || "**** **** **** ****"}</h2>
             <p>{cardHolder || "Cardholder Name"}</p>
             <p>{expiry || "MM/YY"}</p>
           </div>
-
-          <div className="card-back">
+          <div className="card-back" style={{ backgroundColor: cardColor }}>
             <p>CVV: {cvv || "***"}</p>
+            <div className="card-logo-back">VISA</div>
           </div>
         </motion.div>
       </div>
 
+      {/* Form */}
       <div className="form">
         <input
           type="text"
           placeholder="Card Number (Visa only)"
-          className={errors.cardNumber ? "error" : ""}
           maxLength={16}
           value={cardNumber}
           onChange={(e) => setCardNumber(e.target.value)}
@@ -90,14 +95,12 @@ const CreditCardCheckout: React.FC = () => {
         <input
           type="text"
           placeholder="Cardholder Name"
-          className={errors.cardHolder ? "error" : ""}
           value={cardHolder}
           onChange={(e) => setCardHolder(e.target.value)}
         />
         <input
           type="text"
           placeholder="Expiry (MM/YY)"
-          className={errors.expiry ? "error" : ""}
           maxLength={5}
           value={expiry}
           onChange={(e) => setExpiry(e.target.value)}
@@ -105,40 +108,18 @@ const CreditCardCheckout: React.FC = () => {
         <input
           type="password"
           placeholder="CVV"
-          className={errors.cvv ? "error" : ""}
           maxLength={3}
           value={cvv}
           onChange={(e) => setCvv(e.target.value)}
           onFocus={handleFocus}
           onBlur={handleBlur}
         />
-
         <button onClick={validateInputs}>Pay Now</button>
-
-        <button
-          className="bank-btn"
-          onClick={() =>
-            window.open("https://www.onlinebanking.example.com", "_blank")
-          }
-        >
-          Pay via Bank App
-        </button>
       </div>
 
-      {/* ✅ Success Animation */}
-      {showSuccess && (
-        <motion.div
-          className="success-popup"
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 200, damping: 10 }}
-        >
-          <div className="checkmark">&#10003;</div>
-          <p>Payment Successful!</p>
-        </motion.div>
-      )}
+      {showSuccess && <div className="success-popup">Payment Successful!</div>}
     </div>
   );
 };
 
-export default CreditCardCheckout;
+export default CreditCardWithMap;

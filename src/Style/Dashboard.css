@@ -1,17 +1,51 @@
-/* ====== Colors & Base ====== */
-:root {
-  --bg: black;
-  --light-text: #738297;
-  --dark-text: #96c529;
-  --light-bg: #313d4e;
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: sans-serif;
+  color:plum;
 }
 
-body {
-  background-color: var(--bg);
-  color: #382222;
-  font-family: "Montserrat", "Helvetica", "Open Sans", "Arial", sans-serif;
-  font-size: 13px;
+.background-map {
+  z-index: -1;
+  position: fixed;
 }
+
+.glass-container {
+  padding: 20px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 20px;
+  margin: 15px 0;
+  color: #323d50;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+
+.weather-card {
+  text-align: center;
+  margin-top: 15px;
+  color: #96c529;
+}
+
+.hourly-weather {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+ 
+}
+
+.hourly-weather .col {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+   color: #96c529
+}
+
 
 /* ====== Navbar ====== */
 .navbar {
@@ -20,7 +54,7 @@ body {
 
 /* ====== Sidebar ====== */
 .sidebar {
-  background-color:  #382222;
+
   box-shadow: none;
   min-height: 100vh;
   padding-top: 1rem;
@@ -56,7 +90,7 @@ body {
 
 .card {
   border-radius: 8px;
-  color: #fff;
+  color: #dce21e;
   padding: 15px;
   flex: 1;
   position: relative;
@@ -113,7 +147,7 @@ body {
 }
 
 .projects-header {
-  color: #fff;
+   color: #111;
   padding: 16px 20px;
   border-bottom: 1px solid var(--light-bg);
   display: flex;
@@ -138,7 +172,7 @@ body {
 
 .projects-table th,
 .projects-table td {
-  color: #fff;
+  color: #111;
   padding: 12px 20px;
   font-size: 13px;
 }
@@ -213,6 +247,7 @@ body {
 .chart .title {
   font-size: 18px;
   margin-bottom: 5px;
+  color: #da932c;
 }
 
 .chart .tagline {
@@ -224,9 +259,166 @@ body {
   margin-top: 20px;
   max-height: 450px;
 }
-.row{
-   
-    background-color: #313d4e;
+
+.row3 {
+  display: flex;
+  height: 400px;
+  padding: 20px;
+
+ 
+}
+.row4{
+   margin-top: 100px;
+  
+}
+th{
+  border:2px solid #ccc;
+  color: #323d50;
+}
+/* Screen shake effect */
+.screen-shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
 }
 
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
 
+/* Screen flash effect */
+.screen-flash {
+  animation: flash 0.5s ease-out;
+}
+
+@keyframes flash {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(255, 0, 0, 0.1); }
+}
+
+/* Glass card styling */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* Dashboard layout */
+.dashboard-wrapper {
+  min-height: 100vh;
+  color: white;
+}
+
+.background-map {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  border: none;
+}
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-wrapper {
+  min-height: 100vh;
+  color: white;
+  overflow: auto;
+}
+
+/* Glass card styling */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar styling */
+.sidebar {
+   background: rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+
+}
+
+/* Main content scrolling */
+main {
+  overflow-y: auto;
+  height: 100vh;
+  padding-bottom: 50px;
+}
+
+/* Screen shake effect */
+.screen-shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* Screen flash effect */
+.screen-flash {
+  animation: flash 0.5s ease-out;
+}
+
+@keyframes flash {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(255, 0, 0, 0.1); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    height: auto;
+    margin-bottom: 20px;
+  }
+  
+  main {
+    height: auto;
+    overflow: visible;
+  }
+  
+  .glass-card {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 147, 9, 0.5);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 147, 9, 0.8);
+}
